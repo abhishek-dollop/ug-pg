@@ -1,0 +1,117 @@
+import type { CollegeItem, UniversityItem } from "./types";
+
+export const TOP_COLLEGES: CollegeItem[] = [
+  {
+    id: "iit-bombay",
+    rank: 1,
+    name: "IIT Bombay",
+    location: "Mumbai, Maharashtra",
+    rating: "4.9",
+    popularCourse: "B.Tech / M.Tech",
+    fees: "₹2.3L / yr",
+    image: "/Img/clgBG.jpg",
+  },
+  {
+    id: "st-stephens",
+    rank: 2,
+    name: "St. Stephen's College",
+    location: "New Delhi, Delhi",
+    rating: "4.8",
+    popularCourse: "B.A. / B.Sc (Hons)",
+    fees: "₹45K / yr",
+    image: "/Img/clgBG.jpg",
+  },
+  {
+    id: "iim-ahmedabad",
+    rank: 3,
+    name: "IIM Ahmedabad",
+    location: "Ahmedabad, Gujarat",
+    rating: "4.9",
+    popularCourse: "MBA / PGP",
+    fees: "₹25L total",
+    image: "/Img/clgBG.jpg",
+  },
+  {
+    id: "srcc-delhi",
+    rank: 4,
+    name: "Shri Ram College of Commerce",
+    location: "New Delhi, Delhi",
+    rating: "4.8",
+    popularCourse: "B.Com (Hons) / M.Com",
+    fees: "₹32K / yr",
+    image: "/Img/clgBG.jpg",
+  },
+  {
+    id: "nit-trichy",
+    rank: 5,
+    name: "NIT Tiruchirappalli",
+    location: "Tiruchirappalli, Tamil Nadu",
+    rating: "4.7",
+    popularCourse: "B.Tech / MCA",
+    fees: "₹1.7L / yr",
+    image: "/Img/clgBG.jpg",
+  },
+];
+
+export const TOP_UNIVERSITIES: UniversityItem[] = [
+  {
+    id: "du",
+    rank: 1,
+    name: "University of Delhi",
+    location: "New Delhi, Delhi",
+    established: "Est. 1922",
+    accreditation: "NAAC A++",
+    description:
+      "One of India's premier central universities, renowned for its diverse undergraduate and postgraduate programs across humanities, sciences, commerce, and law.",
+    programs: ["B.A. (Hons)", "B.Com", "B.Sc", "M.A.", "MBA"],
+    image: "/Img/clgBG.jpg",
+  },
+  {
+    id: "iisc-bangalore",
+    rank: 2,
+    name: "Indian Institute of Science",
+    location: "Bengaluru, Karnataka",
+    established: "Est. 1909",
+    accreditation: "NIRF #1 University",
+    description:
+      "A globally recognized research university offering cutting-edge UG and PG degrees in engineering, pure sciences, and interdisciplinary technology.",
+    programs: ["B.Sc (Research)", "B.Tech", "M.Tech", "M.Sc", "Ph.D"],
+    image: "/Img/clgBG.jpg",
+  },
+  {
+    id: "jnu",
+    rank: 3,
+    name: "Jawaharlal Nehru University",
+    location: "New Delhi, Delhi",
+    established: "Est. 1969",
+    accreditation: "NAAC A++",
+    description:
+      "Celebrated for postgraduate research, international studies, social sciences, languages, and biotechnology with a vibrant residential campus.",
+    programs: ["M.A.", "M.Sc", "MCA", "B.A. (Hons)", "Ph.D"],
+    image: "/Img/clgBG.jpg",
+  },
+  {
+    id: "bhu",
+    rank: 4,
+    name: "Banaras Hindu University",
+    location: "Varanasi, Uttar Pradesh",
+    established: "Est. 1916",
+    accreditation: "NAAC A",
+    description:
+      "An iconic residential central university offering comprehensive UG and PG education spanning engineering, medicine, arts, commerce, and agriculture.",
+    programs: ["B.Tech", "MBBS", "B.A.", "M.Sc", "LL.M"],
+    image: "/Img/clgBG.jpg",
+  },
+  {
+    id: "anna-university",
+    rank: 5,
+    name: "Anna University",
+    location: "Chennai, Tamil Nadu",
+    established: "Est. 1978",
+    accreditation: "NAAC A++",
+    description:
+      "A leading technical university driving engineering, architecture, and applied sciences education with strong industry partnerships across South India.",
+    programs: ["B.E. / B.Tech", "B.Arch", "M.E.", "MBA", "MCA"],
+    image: "/Img/clgBG.jpg",
+  },
+];

@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Centralized Dark Theme & Typography Tokens
+   Change colors or fonts here to update the entire application theme.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Surfaces */
+  --background: #09090b;
+  --surface: #111115;
+  --surface-elevated: #18181f;
+  --surface-glass: rgba(17, 17, 21, 0.78);
+
+  /* Text */
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --muted-subtle: #71717a;
+
+  /* Brand & Accents */
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-foreground: #09090b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+
+  /* Borders & Dividers */
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Shadows & Overlays */
+  --hero-overlay-start: rgba(9, 9, 11, 0.55);
+  --hero-overlay-end: rgba(9, 9, 11, 0.96);
+  --card-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-subtle: var(--muted-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+
+  /* Two project font families */
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Infinite horizontal marquee animation for Top Colleges */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll-triggered split slide-in for University Showcase Cards */
+.uni-slide-left {
+  opacity: 0;
+  transform: translate3d(-72px, 0, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.uni-slide-right {
+  opacity: 0;
+  transform: translate3d(72px, 0, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+  will-change: opacity, transform;
+}
+
+.uni-slide-left.is-visible,
+.uni-slide-right.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uni-slide-left,
+  .uni-slide-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
