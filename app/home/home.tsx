@@ -1,14 +1,17 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { HyperText } from "@/components/ui/hyper-text";
 import {
   HeroSection,
   HomeHeader,
-  TOP_COLLEGES,
-  TOP_UNIVERSITIES,
-  TopCollegesMarquee,
-  TopUniversitiesSection,
-  VideoCard,
+  MarqueeDemo,
+  ProjectShowcase,
+  ServicesAnimation,
+  StaggeredServiceCards,
+  StickyStackingCards,
+  TeamHorizontalScroll,
+  WorkHorizontalScroll,
 } from "@/app/components/home";
 
 export default function HomePage() {
@@ -16,27 +19,8 @@ export default function HomePage() {
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredColleges = useMemo(() => {
-    if (!normalizedQuery) return TOP_COLLEGES;
-    return TOP_COLLEGES.filter(
-      (college) =>
-        college.name.toLowerCase().includes(normalizedQuery) ||
-        college.location.toLowerCase().includes(normalizedQuery) ||
-        college.popularCourse.toLowerCase().includes(normalizedQuery)
-    );
-  }, [normalizedQuery]);
 
-  const filteredUniversities = useMemo(() => {
-    if (!normalizedQuery) return TOP_UNIVERSITIES;
-    return TOP_UNIVERSITIES.filter(
-      (university) =>
-        university.name.toLowerCase().includes(normalizedQuery) ||
-        university.location.toLowerCase().includes(normalizedQuery) ||
-        university.programs.some((program) =>
-          program.toLowerCase().includes(normalizedQuery)
-        )
-    );
-  }, [normalizedQuery]);
+
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -51,15 +35,27 @@ export default function HomePage() {
           imageSrc="/Img/clgBG.jpg"
           imageAlt="Students and university campus"
           eyebrow="UG & PG College & University Finder"
-          title="Find the Right College & University for Your Future"
+          title={
+            <HyperText as="span">
+              Find the Right College & University for Your Future
+            </HyperText>
+          }
           subtitle="Explore verified rankings, UG & PG courses, fee structures, and campus insights across India's top institutions."
         />
 
-        <TopCollegesMarquee colleges={filteredColleges} />
+        <MarqueeDemo />
 
-        <VideoCard />
+        <StickyStackingCards />
 
-        <TopUniversitiesSection universities={filteredUniversities} />
+        <StaggeredServiceCards />
+
+        <TeamHorizontalScroll />
+
+        <ProjectShowcase />
+
+        <ServicesAnimation />
+
+        <WorkHorizontalScroll />
       </main>
     </div>
   );

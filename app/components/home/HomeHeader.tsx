@@ -18,7 +18,7 @@ export function HomeHeader({
   onSignUpClick,
 }: HomeHeaderProps) {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-[var(--surface-glass)] backdrop-blur-md">
+    <header className="absolute top-0 left-0 right-0 z-50 w-full bg-transparent">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Project Name */}
         <a
@@ -57,7 +57,7 @@ export function HomeHeader({
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search colleges, universities, courses..."
               aria-label="Search colleges and universities"
-              className="w-full rounded-full border border-border bg-surface-elevated py-2 pl-10 pr-4 font-mono text-xs text-foreground placeholder:text-muted-subtle transition-colors focus:border-accent focus:outline-none sm:text-sm"
+              className="w-full rounded-full border border-border bg-white/80 backdrop-blur-sm py-2 pl-10 pr-4 font-mono text-xs text-foreground placeholder:text-muted-subtle transition-colors focus:border-accent focus:outline-none sm:text-sm"
             />
           </div>
         </form>

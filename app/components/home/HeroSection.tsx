@@ -4,7 +4,7 @@ interface HeroSectionProps {
   imageSrc?: string;
   imageAlt?: string;
   eyebrow?: string;
-  title: string;
+  title: React.ReactNode;
   subtitle: string;
 }
 

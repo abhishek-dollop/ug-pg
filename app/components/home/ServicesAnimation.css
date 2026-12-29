@@ -1,0 +1,478 @@
+.services-animation-section {
+  --service-bg: var(--background);
+  --service-text: var(--foreground);
+  --service-muted: var(--muted);
+  --service-accent: var(--accent);
+
+  position: relative;
+  width: 100%;
+  background: var(--service-bg);
+  color: var(--service-text);
+}
+
+/* =========================
+   1. CONTINUOUS MARQUEE
+========================= */
+
+.service-animation-ticker {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  overflow: hidden;
+  padding: 17px 0;
+  background: var(--service-accent);
+  color: var(--accent-foreground);
+  white-space: nowrap;
+}
+
+.service-animation-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: serviceTickerMove 25s linear infinite;
+  will-change: transform;
+}
+
+.service-ticker-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.service-ticker-group > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  padding-right: 35px;
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.ticker-star {
+  font-size: 0.8em;
+}
+
+@keyframes serviceTickerMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================
+   2. PINNED STAGE
+========================= */
+
+.services-animation-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--service-bg);
+}
+
+.services-animation-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   3. BACKGROUND GLOBE
+========================= */
+
+.services-animation-globe {
+  position: absolute;
+  z-index: -1;
+  width: min(680px, 75vw);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(245, 158, 11, 0.08),
+      transparent 65%
+    ),
+    repeating-radial-gradient(
+      circle,
+      transparent 0,
+      transparent 65px,
+      rgba(9, 9, 11, 0.06) 66px,
+      transparent 67px
+    );
+}
+
+/* =========================
+   4. CENTER TEXT
+========================= */
+
+.services-animation-heading {
+  position: relative;
+  z-index: 3;
+  width: min(470px, 44%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.services-animation-label {
+  margin-bottom: 35px;
+  color: var(--service-muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.services-animation-title-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.service-animation-title {
+  display: block;
+  color: var(--muted-subtle);
+  text-decoration: none;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(34px, 4.2vw, 57px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.service-animation-title:hover {
+  color: var(--service-accent) !important;
+}
+
+.services-animation-description {
+  max-width: 400px;
+  margin: 27px 0 22px;
+  color: var(--service-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.services-animation-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 13px 22px;
+  border-radius: 30px;
+  background: var(--foreground);
+  color: var(--background);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.services-animation-button:hover {
+  background: var(--service-accent);
+  color: var(--accent-foreground);
+  transform: translateY(-3px);
+}
+
+.services-animation-button span {
+  font-size: 18px;
+}
+
+/* =========================
+   5. SERVICE CARDS
+========================= */
+
+.services-animation-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.service-animation-card {
+  position: absolute;
+  top: 50%;
+  width: clamp(220px, 25vw, 280px);
+  margin-top: -205px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  opacity: 0;
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+.service-animation-card.card-left {
+  left: 5%;
+}
+
+.service-animation-card.card-right {
+  right: 5%;
+}
+
+.service-animation-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-animation-card-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: var(--surface-elevated);
+}
+
+.service-animation-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.service-animation-card:hover .service-animation-card-image img {
+  transform: scale(1.07);
+}
+
+.service-animation-card-category {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 10px;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+.service-animation-card-content {
+  position: relative;
+  min-height: 190px;
+  padding: 17px;
+}
+
+.service-card-number {
+  color: var(--service-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.service-animation-card-content h3 {
+  margin: 9px 0;
+  color: var(--service-text);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.service-animation-card-content p {
+  margin: 0;
+  padding-right: 15px;
+  color: var(--service-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.service-card-arrow {
+  position: absolute;
+  right: 15px;
+  bottom: 17px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--background);
+  color: var(--service-text);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.service-animation-card:hover .service-card-arrow {
+  background: var(--service-accent);
+  border-color: var(--service-accent);
+  color: var(--accent-foreground);
+  transform: rotate(45deg);
+}
+
+/* =========================
+   6. BOTTOM INDICATOR
+========================= */
+
+.services-animation-footer {
+  position: absolute;
+  z-index: 4;
+  bottom: 22px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--service-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* =========================
+   7. TABLET
+========================= */
+
+@media (min-width: 769px) and (max-width: 1050px) {
+  .service-animation-card {
+    width: 210px;
+    margin-top: -190px;
+  }
+
+  .service-animation-card-image {
+    height: 155px;
+  }
+
+  .service-animation-card-content {
+    min-height: 180px;
+    padding: 13px;
+  }
+
+  .services-animation-heading {
+    width: 45%;
+  }
+
+  .service-animation-title {
+    font-size: clamp(27px, 3.6vw, 40px);
+  }
+
+  .services-animation-description {
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   8. MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .service-animation-ticker {
+    padding: 13px 0;
+  }
+
+  .services-animation-stage {
+    height: auto;
+    min-height: auto;
+    padding: 65px 0 35px;
+    overflow: hidden;
+  }
+
+  .services-animation-inner {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .services-animation-heading {
+    width: 92%;
+    margin: 0 auto;
+  }
+
+  .services-animation-label {
+    margin-bottom: 25px;
+  }
+
+  .service-animation-title {
+    font-size: clamp(27px, 7.5vw, 43px);
+    letter-spacing: -1px;
+  }
+
+  .services-animation-description {
+    font-size: 13px;
+  }
+
+  .services-animation-cards {
+    position: relative;
+    inset: auto;
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .service-animation-card,
+  .service-animation-card.card-left,
+  .service-animation-card.card-right {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    margin-top: 0;
+    opacity: 1;
+    transform: none !important;
+  }
+
+  .service-animation-card-image {
+    height: 210px;
+  }
+
+  .service-animation-card-content {
+    min-height: 150px;
+  }
+
+  .services-animation-footer {
+    position: relative;
+    inset: auto;
+    width: 90%;
+    margin: 30px auto 0;
+  }
+
+  .services-animation-globe {
+    width: 120vw;
+  }
+}
+
+/* =========================
+   9. REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-animation-ticker-track {
+    animation-play-state: paused;
+  }
+
+  .services-animation-section *,
+  .services-animation-section *::before,
+  .services-animation-section *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

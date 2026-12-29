@@ -1,0 +1,288 @@
+.project-showcase {
+  --showcase-bg: var(--background);
+  --showcase-text: var(--foreground);
+  --showcase-accent: var(--accent);
+
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: var(--showcase-bg);
+  color: var(--showcase-text);
+}
+
+.showcase-background {
+  position: absolute;
+  inset: 0;
+  background: var(--showcase-bg);
+  z-index: 0;
+}
+
+.showcase-sticky {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 70px 0 35px;
+}
+
+/* Heading behind cards */
+.showcase-heading {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 80%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.showcase-subtitle {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--showcase-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.showcase-heading h2 {
+  margin: 0;
+  font-size: clamp(55px, 8vw, 115px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -4px;
+}
+
+.showcase-heading h2 span {
+  color: var(--showcase-accent);
+}
+
+.showcase-letter {
+  display: inline-block;
+}
+
+.showcase-heading p {
+  max-width: 380px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Cards */
+.showcase-viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: visible;
+}
+
+.showcase-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 65px;
+  width: max-content;
+  padding: 0 12vw;
+  will-change: transform;
+}
+
+.showcase-card {
+  flex: 0 0 370px;
+  width: 370px;
+  transform-origin: center center;
+}
+
+.showcase-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.showcase-card-image {
+  position: relative;
+  height: 450px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+.showcase-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.showcase-card:hover img {
+  transform: scale(1.08);
+}
+
+.showcase-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+.showcase-category {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.showcase-card-footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.showcase-card-footer h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.showcase-arrow {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #09090b;
+  font-size: 22px;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.showcase-card:hover .showcase-arrow {
+  background: var(--showcase-accent);
+  color: var(--accent-foreground);
+  transform: rotate(45deg);
+}
+
+.showcase-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  padding: 35px 6vw 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .showcase-track {
+    gap: 35px;
+    padding: 0 8vw;
+  }
+
+  .showcase-card {
+    flex-basis: 320px;
+    width: 320px;
+  }
+
+  .showcase-card-image {
+    height: 400px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .showcase-sticky {
+    min-height: auto;
+    padding: 90px 0 30px;
+  }
+
+  .showcase-heading {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 90%;
+    margin: 0 auto 45px;
+    transform: none;
+  }
+
+  .showcase-heading h2 {
+    font-size: clamp(43px, 10vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .showcase-heading p {
+    font-size: 13px;
+  }
+
+  .showcase-viewport {
+    overflow: hidden;
+  }
+
+  .showcase-track {
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 5vw 15px;
+    gap: 18px;
+    transform: none !important;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .showcase-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .showcase-card {
+    flex: 0 0 82vw;
+    width: 82vw;
+    scroll-snap-align: center;
+    transform: none !important;
+  }
+
+  .showcase-card-image {
+    height: 105vw;
+    max-height: 440px;
+  }
+
+  .showcase-bottom {
+    padding: 20px 5vw 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-showcase *,
+  .project-showcase *::before,
+  .project-showcase *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
