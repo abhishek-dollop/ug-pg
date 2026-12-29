@@ -8,6 +8,7 @@ import {
   MarqueeDemo,
   ProjectShowcase,
   ServicesAnimation,
+  ServicesSection,
   StaggeredServiceCards,
   StickyStackingCards,
   TeamHorizontalScroll,
@@ -56,6 +57,8 @@ export default function HomePage() {
         <ServicesAnimation />
 
         <WorkHorizontalScroll />
+
+        <ServicesSection />
       </main>
     </div>
   );

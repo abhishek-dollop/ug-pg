@@ -14,5 +14,6 @@ export { default as ProjectShowcase } from "./ProjectShowcase";
 export type { ShowcaseProjectItem } from "./ProjectShowcase";
 export { default as ServicesAnimation } from "./ServicesAnimation";
 export { default as WorkHorizontalScroll } from "./WorkHorizontalScroll";
+export { default as ServicesSection } from "./ServicesSection";
 export { TOP_COLLEGES, TOP_UNIVERSITIES } from "./homeData";
 export type { CollegeItem, UniversityItem } from "./types";
