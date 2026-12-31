@@ -79,9 +79,17 @@ export default function HomePage() {
           imageAlt="Students and university campus"
           eyebrow="UG & PG College & University Finder"
           title={
-            <HyperText as="span">
-              Find the Right College & University for Your Future
-            </HyperText>
+            <span className="drop-shadow-[0_3px_14px_rgba(0,0,0,0.72)]">
+              <HyperText as="span" className="text-white">
+                {"Find the Right "}
+              </HyperText>
+              <HyperText as="span" className="text-amber-400">
+                College & University
+              </HyperText>
+              <HyperText as="span" className="text-white">
+                {" for Your Future"}
+              </HyperText>
+            </span>
           }
           subtitle="Explore verified rankings, UG & PG courses, fee structures, and campus insights across India's top institutions."
         />

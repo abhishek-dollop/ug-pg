@@ -23,7 +23,7 @@ export function HomeHeader({
         {/* Project Name */}
         <a
           href="#"
-          className="shrink-0 font-serif text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+          className="shrink-0 font-serif text-xl font-bold tracking-tight text-foreground sm:text-2xl text-white"
         >
           {projectName}
         </a>

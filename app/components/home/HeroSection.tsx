@@ -25,14 +25,14 @@ export function HeroSection({
       />
 
       {/* Dark Theme Gradient Overlay */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
             "linear-gradient(180deg, var(--hero-overlay-start) 0%, var(--hero-overlay-end) 100%)",
         }}
-      />
+      /> */}
 
       {/* Text Over Image */}
       <div className="relative z-10 mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
@@ -44,8 +44,20 @@ export function HeroSection({
           {title}
         </h1>
 
-        <p className="mx-auto mt-5 max-w-2xl font-mono text-sm leading-relaxed text-muted sm:text-base">
-          {subtitle}
+        <p
+          className="relative mx-auto mt-6 max-w-2xl overflow-hidden rounded-[2rem] border border-white/75 px-6 py-4 font-mono text-sm leading-relaxed font-medium text-zinc-900 backdrop-blur-md backdrop-saturate-150 sm:px-8 sm:text-base"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0.62) 100%)",
+            boxShadow:
+              "0 12px 32px rgba(0, 0, 0, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.95), inset 0 -6px 14px rgba(255, 255, 255, 0.35)",
+          }}
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-4 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/55 to-transparent"
+          />
+          <span className="relative">{subtitle}</span>
         </p>
       </div>
     </section>
