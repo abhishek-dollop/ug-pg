@@ -75,7 +75,7 @@ export default function HomePage() {
 
       <main>
         <HeroSection
-          imageSrc="/Img/clgBG.jpg"
+          imageSrc="/Img/clg_bg_two.png"
           imageAlt="Students and university campus"
           eyebrow="UG & PG College & University Finder"
           title={

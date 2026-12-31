@@ -9,7 +9,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({
-  imageSrc = "/Img/clgBG.jpg",
+  imageSrc = "/Img/clg_bg_two.png",
   imageAlt = "University campus",
   eyebrow = "UG & PG ADMISSIONS GUIDE",
   title,
